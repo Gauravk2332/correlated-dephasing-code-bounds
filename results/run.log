@@ -1,0 +1,184 @@
+{
+  "matrices_per_grid": 15190,
+  "baseline_pairs": 28,
+  "grid_cases": 60,
+  "boundary_cases": 36,
+  "by_p": {
+    "1/100": {
+      "iid_certified": 26,
+      "all_lambda_certified": 18,
+      "encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "certified_encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    "1/20": {
+      "iid_certified": 26,
+      "all_lambda_certified": 18,
+      "encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "certified_encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    "1/10": {
+      "iid_certified": 26,
+      "all_lambda_certified": 18,
+      "encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "certified_encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    "1/5": {
+      "iid_certified": 26,
+      "all_lambda_certified": 18,
+      "encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "certified_encoder_changes": [
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    }
+  }
+}

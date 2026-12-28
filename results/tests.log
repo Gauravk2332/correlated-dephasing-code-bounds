@@ -1,0 +1,21 @@
+test_breakpoint_against_direct_search (test_study.Core.test_breakpoint_against_direct_search) ... ok
+test_iid_endpoints (test_study.Core.test_iid_endpoints) ... ok
+test_iid_enumeration_all (test_study.Core.test_iid_enumeration_all) ... ok
+test_known_errors (test_study.Core.test_known_errors) ... ok
+test_lp (test_study.Core.test_lp) ... ok
+test_map_and_counts (test_study.Core.test_map_and_counts) ... ok
+test_negative_controls (test_study.Core.test_negative_controls) ... ok
+test_perfect_codes (test_study.Core.test_perfect_codes) ... ok
+test_correlation_endpoints (test_study.Correlations.test_correlation_endpoints) ... ok
+test_exact_boundary (test_study.Correlations.test_exact_boundary) ... ok
+test_grid (test_study.Correlations.test_grid) ... ok
+test_model_mismatch (test_study.Correlations.test_model_mismatch) ... ok
+test_noise_moments (test_study.Correlations.test_noise_moments) ... ok
+test_zero_columns (test_study.Correlations.test_zero_columns) ... ok
+test_bell_state (test_study.QuantumCheck.test_bell_state) ... ok
+test_saved_files_match_a_fresh_run (test_study.SavedResults.test_saved_files_match_a_fresh_run) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 7.890s
+
+OK
