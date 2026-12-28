@@ -1,30 +1,237 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Correlation & code optimality | Quantum error correction</title><meta name="description" content="An interactive exact study of how correlated phase flips change the optimal code."/>
-<link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#explore">Skip to experiment</a>
-<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark">⊕</span><span>Phase-code lab<small>FINITE-RESOURCE QEC</small></span></a><nav aria-label="Sections"><a href="#explore">Experiment</a><a href="#syndrome">Syndromes</a><a href="#map">Code map</a><a href="#proof">Proof & limits</a><a class="navrepo" href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds">GitHub ↗</a></nav></div></header>
-<main id="top">
-<section class="hero"><div class="wrap hero-inner"><div><div class="kicker"><span></span> EXACT COMPUTATIONAL STUDY / QEC THEORY</div><h1>Same error rate.<br><em>Different optimal code.</em></h1><p>What happens when qubits flip together rather than independently? An exact small-code study of how correlations change the best phase-error correction strategy, with a mathematical optimality certificate.</p><div class="hero-links"><a href="#explore" class="btn primary">Explore the crossover ↓</a><a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/THEORY.md" class="btn ghost">Read the proof ↗</a></div><div class="hero-note">Known stochastic Z-noise model · Ideal operations · No hardware or novelty claim</div></div>
-<div class="hero-visual" aria-label="Conceptual transition illustration"><div class="visual-tag">7 PHYSICAL → 4 LOGICAL QUBITS</div><div class="hero-metric"><span>λ* </span>0.347<span class="metric-caption">correlation crossover at p = 10%</span></div><svg viewBox="0 0 360 150" role="img" aria-label="Illustrative independent and adapted code curves cross at correlation 0.347"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#83d9d0" stop-opacity=".16"/><stop offset="1" stop-color="#83d9d0" stop-opacity="0"/></linearGradient></defs><path d="M28 15V122H337" stroke="#456177" fill="none"/><path d="M28 54L135 73L337 96" stroke="#78cdd5" stroke-width="3" fill="none"/><path d="M28 22L135 73L337 122" stroke="#ffc473" stroke-width="3" fill="none"/><path d="M135 14V122" stroke="#c0cdd6" stroke-dasharray="4 5"/><circle cx="135" cy="73" r="5" fill="#f4f8fb"/><text x="28" y="142" fill="#9cb0c0" font-size="11">Independent</text><text x="337" y="142" text-anchor="end" fill="#9cb0c0" font-size="11">Shared flips</text></svg><div class="legend hero-legend"><span><i class="swatch blue"></i>Ordinary</span><span><i class="swatch amber"></i>Modified</span></div><small>Illustrative sketch. The exact interactive curves are below.</small></div></div></section>
-<section class="wrap highlights" aria-label="Verified experimental scale"><div><strong>15,190</strong><span>systematic matrix representatives</span></div><div><strong>28</strong><span>size–rate pairs, n ≤ 8</span></div><div><strong>96</strong><span>exact Hamming checks including boundaries</span></div><div><strong>16 / 16</strong><span>audited automated test groups</span></div></section>
-<section class="wrap section" id="explore"><div class="section-head"><div><span class="eyebrow">01 / THE EXPERIMENT</span><h2>Move the correlation. Watch the optimum change.</h2><p>Every qubit keeps its same marginal phase-flip probability p. Only the fraction of common-shock blocks, λ, changes. Compare the two phase-only encodings at a fixed message size.</p></div><span class="tag">Analytic curves · Audited grid</span></div>
-<div class="panel experiment"><div class="controls"><div><label for="size">Physical qubits</label><select id="size"><option value="3">3 qubits / 1 logical</option><option value="7" selected>7 qubits / 4 logical</option><option value="15">15 qubits / 11 logical</option></select></div><div><label for="noise">Marginal phase-flip probability p</label><select id="noise"><option value="1/100">1%</option><option value="1/20">5%</option><option value="1/10" selected>10%</option><option value="1/5">20%</option></select></div><div class="range-wrap"><label for="corr">Correlation λ <output id="corrValue">0.750</output></label><input id="corr" type="range" min="0" max="1" step=".001" value=".75"><div class="range-label"><span>Independent</span><span>Fully shared</span></div></div></div>
-<div class="presets" aria-label="Correlation presets"><button data-lambda="0">Independent</button><button id="at-threshold">At crossover</button><button data-lambda=".75">75% correlated</button><button data-lambda="1">Fully shared</button></div>
-<div class="result-row" aria-live="polite"><div class="stat"><span>Ordinary Hamming error</span><strong id="hError">—</strong><small>whole-block infidelity</small></div><div class="stat warm"><span>Modified phase-code error</span><strong id="mError">—</strong><small>one zero check column</small></div><div class="stat mint"><span>Certified optimum</span><strong id="optError">—</strong><small id="winner">—</small></div><div class="stat"><span>Crossover λ*</span><strong id="threshold">—</strong><small>model-dependent</small></div></div>
-<div class="chart-shell"><div class="chart-title"><h3>Entanglement infidelity vs correlation</h3><span id="plotLabel"></span></div><svg id="plot" viewBox="0 0 800 380" role="img" aria-labelledby="chart-description"></svg><div class="legend"><span><i class="swatch blue"></i>Ordinary Hamming</span><span><i class="swatch amber"></i>Modified</span><span><i class="swatch dashed"></i>Converse (attained)</span><span><i class="swatch marker"></i>Selected λ</span></div><p id="chart-description" class="caption"></p></div>
-<div class="insight"><span class="insight-icon">∴</span><div><strong id="comparison-title"></strong><p id="comparison-copy"></p></div></div>
-</div></section>
-<section class="wrap section" id="syndrome"><div class="section-head"><div><span class="eyebrow">02 / WHY IT WORKS</span><h2>One syndrome changes everything.</h2><p>A phase-error syndrome identifies which parity checks flip. There are 2<sup>r</sup> syndrome labels. The ordinary code spends an available label on each singleton; the modified code gives one label to the shared error instead.</p></div><span class="tag" id="syndrome-size">—</span></div>
-<div class="syndrome-grid"><article class="panel syndrome-card"><div class="card-header"><span class="symbol blue-symbol">H</span><div><h3>Ordinary Hamming</h3><p>No error and each individual flip have distinct labels.</p></div></div><div id="ordinary-columns" class="columns"></div><div class="syndrome-output"><span>All-qubit Z flip syndrome</span><code id="ordinary-syn"></code><span class="pill bad">Collides with no error</span></div></article><article class="panel syndrome-card"><div class="card-header"><span class="symbol amber-symbol">H′</span><div><h3>Modified encoding</h3><p>The last column is deliberately zero. One qubit is bare.</p></div></div><div id="modified-columns" class="columns"></div><div class="syndrome-output"><span>All-qubit Z flip syndrome</span><code id="modified-syn"></code><span class="pill good">Detectable shared flip</span></div></article></div>
-<div class="panel likelihood"><div><h3>Which error earns the last label?</h3><p>The crossover is where the probability of a particular singleton equals that of the all-qubit flip. Above it the shared pattern is more valuable to correct.</p></div><div class="bar-side"><div class="prob-label"><span>Single flip (one specified qubit)</span><strong id="singleProb">—</strong></div><div class="track"><div id="singleBar" class="blue-fill"></div></div><div class="prob-label"><span>All-qubit flip</span><strong id="sharedProb">—</strong></div><div class="track"><div id="sharedBar" class="amber-fill"></div></div><small id="likelihood-note"></small></div></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does correlated dephasing change the optimal phase-error code?</title>
+<meta name="description" content="A small exact study of phase-error correction: with the error rate of every qubit held fixed, correlation between the errors can change which code is optimal.">
+<meta property="og:title" content="When does correlated dephasing change the optimal phase-error code?">
+<meta property="og:description" content="An exact worked example with a proof, a survey of 28 code sizes and an interactive demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gauravk2332.github.io/correlated-dephasing-code-bounds/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 8L13 17L28 21' stroke='%231f6fb2' stroke-width='4' fill='none'/%3E%3Cpath d='M4 4L13 17L28 29' stroke='%23c2570c' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Correlated dephasing and optimal phase codes</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#explore">Crossover</a><a href="#why">Why it happens</a><a href="#map">All small codes</a><a href="#proof">Proof</a><a href="#limits">Limits</a><a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="wrap intro" id="top">
+  <div class="intro-text">
+    <h1>When does correlated dephasing change the optimal phase-error code?</h1>
+    <p class="lead">Two noise sources can flip each qubit equally often and still call for different codes. In this small, exactly solvable example, the best code changes once the flips are correlated strongly enough, and each code is proved optimal on its own side of that point.</p>
+    <p class="links"><a class="btn primary" href="#explore">Explore the crossover</a><a class="btn" href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/THEORY.md">Read the proof</a></p>
+    <p class="fine">A worked example built from known theory. The noise is an idealised model; nothing here was measured on hardware.</p>
+  </div>
+  <aside class="finding" aria-labelledby="finding-h">
+    <h2 id="finding-h">Main finding, for one example</h2>
+    <p>4 logical qubits in 7 physical qubits. Every qubit has a 10% chance of a phase flip.</p>
+    <table>
+      <caption class="sr">Chance that the encoded block is not recovered, by code and correlation</caption>
+      <thead><tr><th scope="col">Block error</th><th scope="col">Independent flips</th><th scope="col">Correlation 0.75</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><i class="key k-h" aria-hidden="true"></i>Hamming code</th><td class="best">14.97%</td><td>11.24%</td></tr>
+        <tr><th scope="row"><i class="key k-m" aria-hidden="true"></i>Modified code</th><td>19.69%</td><td class="best">5.07%</td></tr>
+      </tbody>
+    </table>
+    <p>The best code changes at correlation <strong>λ* ≈ 0.347</strong>. On each side the better code (bold) reaches a limit that no quantum code of this size can beat in this model.</p>
+  </aside>
 </section>
-<section class="wrap section" id="map"><div class="section-head"><div><span class="eyebrow">03 / THE EXACT SURVEY</span><h2>Explore the full code map.</h2><p>28 size–rate pairs; each cell compares the best linear phase code against a converse that holds for any unassisted quantum code in the specified model. A gap is an unresolved optimum, not a failure of the bound.</p></div><span class="tag">n ≤ 8 · 4 p values</span></div>
-<div class="panel map-panel"><div class="map-top"><div><label for="map-noise">Marginal p for code map</label><select id="map-noise"><option value="1/100">1%</option><option value="1/20">5%</option><option value="1/10" selected>10%</option><option value="1/5">20%</option></select></div><div class="map-counts"><span><b>26/28</b> at λ=0</span><span><b>18/28</b> all λ</span><span><b>7</b> encoder switches</span></div></div>
-<div class="map-content"><div class="matrix-wrap"><div id="matrix" class="matrix" role="group" aria-label="Select a pair of n physical and k logical qubits"></div><div class="map-legend"><span><i class="sq cert"></i>Certified all λ</span><span><i class="sq partial"></i>Certified at λ=0; not all λ</span><span><i class="sq gap"></i>Gap at λ=0</span><span>↔ encoder switch</span></div></div>
-<article class="detail"><div class="detail-top"><div><span class="eyebrow">SELECTED PAIR</span><h3 id="map-pair">n=7, k=4</h3></div><span id="map-badge" class="pill">—</span></div><div class="detail-facts"><div><span>Representatives</span><strong id="map-count">—</strong></div><div><span>Linear crossover</span><strong id="map-break">—</strong></div><div><span>Unrestricted gap at λ=0</span><strong id="map-gap">—</strong></div><div><span>Encoder change required?</span><strong id="map-switch">—</strong></div></div><svg id="mapplot" viewBox="0 0 480 250" role="img" aria-labelledby="map-caption"></svg><div class="legend"><span><i class="swatch blue"></i>Best linear</span><span><i class="swatch dashed"></i>Converse</span></div><p id="map-caption" class="caption"></p></article></div></div></section>
-<section class="wrap section" id="proof"><div class="section-head"><div><span class="eyebrow">04 / METHOD & REPRODUCIBILITY</span><h2>What the experiment establishes.</h2><p>Based on known finite-resource coding theory. All numerical records are in the repository; the browser visualizes stored exact coefficients, not hardware measurements.</p></div></div>
-<div class="proof-grid"><article class="panel prose"><span class="step-no">1</span><h3>A probability budget</h3><p>Any fixed protocol has a fidelity between 0 and 1 for each phase error. If all errors are equally likely, complete dephasing destroys entanglement across the sender–receiver cut. The total of those fidelities cannot exceed 2<sup>n−k</sup>.</p><div class="equation">F ≤ sum of the 2<sup>n−k</sup> largest P(e)</div><p>For a linear phase code the achieved fidelity is the sum of the maximum probability within each syndrome. When this reaches the bound, optimality is certified.</p></article><article class="panel prose"><span class="step-no">2</span><h3>A constructive crossover</h3><p>With r parity checks, the Hamming family has 2<sup>r</sup> labels, n=2<sup>r</sup>−1 physical qubits and k=n−r logical qubits. Both constructions attain the bound on opposite sides of this exact threshold.</p><div class="equation">λ* = D / (1+D)<br><small>D = (1−p)<sup>n−1</sup> − p<sup>n−1</sup></small></div><p>The rule depends on this common-shock mixture and 0&lt;p&lt;1/2. It is not universal for differently correlated noise.</p></article><article class="panel prose"><span class="step-no">3</span><h3>What is not claimed</h3><ul><li>General Pauli correction, physical-device fidelity or hardware advantage.</li><li>Novelty or a general new coding bound.</li><li>Optimal performance when the converse is not attained.</li><li>Optimal worst-qubit performance: the modified code leaves one qubit bare.</li><li>Blind evaluation: main expected values were known before the packaged run.</li></ul></article></div>
-<div class="panel sources"><div><h3>Reproduce the research</h3><p>Python, exact rational arithmetic and independently checked computations. See the repository for raw results, test commands, audit, contribution record and the full mathematical note.</p><div class="hero-links"><a class="btn dark" href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds">Code & evidence ↗</a><a class="btn outline" href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/WALKTHROUGH.md">Newcomer guide ↗</a></div></div><div><h3>Research context</h3><ul><li><a href="https://arxiv.org/abs/1504.04617">Tomamichel, Berta & Renes — Quantum Coding with Finite Resources</a></li><li><a href="https://arxiv.org/abs/1805.10025">Vázquez-Vilar et al. — Generalized perfect codes and meta-converse</a></li><li><a href="https://arxiv.org/abs/1006.2051">Cafaro & Mancini — Related correlated-error model</a></li><li><a href="https://www.qubric.eu/vacancies.html">QuBriC DC1.2 research context</a></li></ul><details><summary>Contributions and verification</summary><p>See the <a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds#contributions">repository contribution record</a> and <a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/AUDIT.md">audit</a>. Personal verification by the portfolio owner remains pending.</p></details></div></div>
-</section></main><footer><div class="wrap footer"><span>Phase-code lab · Exact mathematical portfolio study · v1.1</span><span>Static, no tracking or backend · <a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds">Source ↗</a></span></div></footer>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+
+<section class="wrap" id="overview">
+  <h2>The study in plain language</h2>
+  <div class="story">
+    <div><h3>Motivation</h3><p>Codes are often compared assuming that qubits fail independently. Real noise can also hit many qubits at once. If each qubit's error rate stays the same, does the best code stay the same too?</p></div>
+    <div><h3>Method</h3><p>Compare what a code achieves with a limit on what any code could achieve. When the two numbers are equal, the code is proved optimal. All comparisons use exact fractions, so rounding cannot fake a match.</p></div>
+    <div><h3>Finding</h3><p>The best code stays the same while correlation is weak, but not once it is strong. Past an exact crossover it pays to stop protecting one qubit, because that frees the code to recognise the error that hits all qubits together.</p></div>
+    <div><h3>Limits</h3><p>Phase flips only, one specific noise model with known parameters, perfect operations, and success judged on the whole block. The modified code leaves one logical qubit unprotected. <a href="#limits">All limits</a></p></div>
+  </div>
+
+  <div class="model">
+    <div>
+      <h3>The noise model</h3>
+      <p>Each block of qubits is in one of two modes. The number <b>p</b> is the chance that any given qubit is flipped, and it is the same in both modes. The number <b>λ</b> is the chance that the block is in shared mode. It also equals the correlation between any two qubits' flips.</p>
+      <p>Moving λ from 0 to 1 changes how errors are arranged, not how often each qubit is hit.</p>
+    </div>
+    <div class="modes">
+      <div class="mode"><h4>Independent mode <span>probability 1 − λ</span></h4>
+        <p class="dots" role="img" aria-label="Example block of seven qubits in which only the third is flipped"><i></i><i></i><i class="z">Z</i><i></i><i></i><i></i><i></i></p>
+        <p>Each qubit flips on its own with probability p.</p></div>
+      <div class="mode"><h4>Shared mode <span>probability λ</span></h4>
+        <p class="dots" role="img" aria-label="Example block of seven qubits in which all seven are flipped"><i class="z">Z</i><i class="z">Z</i><i class="z">Z</i><i class="z">Z</i><i class="z">Z</i><i class="z">Z</i><i class="z">Z</i></p>
+        <p>All qubits flip together with probability p, or none do.</p></div>
+    </div>
+  </div>
+
+  <details class="terms"><summary>Terms used on this page</summary>
+    <dl>
+      <dt>Phase flip</dt><dd>A Pauli Z error on one qubit. Bit flips (X errors) are not part of this study.</dd>
+      <dt>Physical and logical qubits, n and k</dt><dd>k logical qubits hold the message; the code spreads them over n physical qubits.</dd>
+      <dt>Syndrome</dt><dd>The outcome of the code's r = n − k parity checks. It is a label of r bits that tells the decoder which error to undo.</dd>
+      <dt>Block error</dt><dd>1 minus the entanglement fidelity: how far the whole encoded block, entangled with a reference, ends from its ideal state after recovery.</dd>
+      <dt>Converse</dt><dd>A proved limit: no code of the given size can have a lower block error. If a code reaches it, the code is optimal.</dd>
+    </dl>
+  </details>
+</section>
+
+<section class="wrap" id="explore">
+  <h2>1. The crossover</h2>
+  <p class="sub">Change the correlation and compare the two codes. The dashed line is the lowest block error any code of this size can have.</p>
+  <div class="panel">
+    <div class="controls">
+      <div><label for="size">Code size</label><select id="size"><option value="3">3 physical, 1 logical</option><option value="7" selected>7 physical, 4 logical</option><option value="15">15 physical, 11 logical</option></select></div>
+      <div><label for="noise">Flip probability per qubit, p</label><select id="noise"><option value="1/100">1%</option><option value="1/20">5%</option><option value="1/10" selected>10%</option><option value="1/5">20%</option></select></div>
+      <div class="slide"><label for="corr">Correlation, λ = <output id="corrValue" for="corr">0.750</output></label><input id="corr" type="range" min="0" max="1" step=".001" value=".75"><div class="ends" aria-hidden="true"><span>0, independent</span><span>1, fully shared</span></div></div>
+    </div>
+    <div class="presets" role="group" aria-label="Set the correlation"><button type="button" data-lambda="0">Independent (0)</button><button type="button" id="at-threshold">At the crossover</button><button type="button" data-lambda=".75">0.75</button><button type="button" data-lambda="1">Fully shared (1)</button></div>
+
+    <div class="stats">
+      <div><span><i class="key k-h" aria-hidden="true"></i>Hamming code</span><strong id="hError">–</strong><small>block error</small></div>
+      <div><span><i class="key k-m" aria-hidden="true"></i>Modified code</span><strong id="mError">–</strong><small>block error</small></div>
+      <div><span><i class="key k-b" aria-hidden="true"></i>Lowest possible</span><strong id="optError">–</strong><small id="winner">–</small></div>
+      <div><span>Crossover λ*</span><strong id="threshold">–</strong><small id="threshold-note">–</small></div>
+    </div>
+
+    <figure>
+      <figcaption><b>Block error against correlation</b> <span id="plotLabel"></span></figcaption>
+      <ul class="legend"><li><i class="key k-h"></i>Hamming code</li><li><i class="key k-m"></i>Modified code</li><li><i class="key k-b"></i>Lowest possible (converse)</li></ul>
+      <div class="plot" id="plot-box"><svg id="plot" role="img" aria-labelledby="plot-desc"></svg></div>
+      <p class="fine" id="plot-desc"></p>
+    </figure>
+    <div class="verdict"><h3 id="comparison-title"></h3><p id="comparison-copy"></p></div>
+    <details><summary>Values as a table</summary><div class="scroll" tabindex="0" role="region" aria-labelledby="table-cap"><table class="data"><caption id="table-cap"></caption><thead><tr><th scope="col">λ</th><th scope="col">Hamming</th><th scope="col">Modified</th><th scope="col">Lowest possible</th></tr></thead><tbody id="curve-table"></tbody></table></div></details>
+    <p class="sr" role="status" id="announce"></p>
+  </div>
+</section>
+
+<section class="wrap" id="why">
+  <h2>2. Why the best code changes</h2>
+  <p class="sub">A code has a limited number of syndrome labels, and it can fully correct only one error per label. With <span id="label-count">3 parity checks there are 8 labels</span>, so the question is which errors deserve one.</p>
+  <div class="panel">
+    <h3>Label given to a flip of each qubit</h3>
+    <p class="fine">These are the columns of the parity-check matrix. A flip of several qubits gets the XOR (bitwise sum) of their labels.</p>
+    <div class="codes">
+      <div><h4><i class="key k-h" aria-hidden="true"></i>Hamming code</h4><ol id="ordinary-columns" class="columns"></ol></div>
+      <div><h4><i class="key k-m" aria-hidden="true"></i>Modified code: last column set to zero</h4><ol id="modified-columns" class="columns"></ol></div>
+    </div>
+    <div class="scroll"><table class="data errors">
+      <caption>What each code does with the most relevant errors</caption>
+      <thead><tr><th scope="col">Error</th><th scope="col">Probability</th><th scope="col">Hamming label</th><th scope="col">Modified label</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">No error</th><td id="p-none"></td><td><code class="zero"></code> <span class="ok">recovered</span></td><td><code class="zero"></code> <span class="ok">recovered</span></td></tr>
+        <tr><th scope="row" id="row-single">One flip, qubit 1 to 6</th><td id="p-single"></td><td>own label <span class="ok">corrected</span></td><td>own label <span class="ok">corrected</span></td></tr>
+        <tr><th scope="row" id="row-last">One flip, qubit 7</th><td id="p-last"></td><td><code id="last-h"></code> <span class="ok">corrected</span></td><td><code class="zero"></code> <span class="no">looks like no error</span></td></tr>
+        <tr><th scope="row">All qubits flip</th><td id="p-all"></td><td><code id="ordinary-syn"></code> <span class="no">looks like no error</span></td><td><code id="modified-syn"></code> <span id="modified-shared" class="ok">corrected</span></td></tr>
+      </tbody></table></div>
+    <h3>Which error deserves the last label?</h3>
+    <p>The two codes differ only in the last two rows. The better code is the one that corrects the more likely of those two errors, and at the crossover they are equally likely.</p>
+    <div class="bars">
+      <div><span id="bar-label">Flip of qubit 7 alone</span><b id="singleProb"></b><div class="track"><div id="singleBar" class="b-h"></div></div></div>
+      <div><span>Flip of all qubits</span><b id="sharedProb"></b><div class="track"><div id="sharedBar" class="b-m"></div></div></div>
+    </div>
+    <p class="fine" id="likelihood-note"></p>
+  </div>
+</section>
+
+<section class="wrap" id="map">
+  <h2>3. Does this happen for other small codes?</h2>
+  <p class="sub">For every size up to 8 physical qubits, an exhaustive search found the best linear phase code at every correlation and compared it with the limit. That is 28 sizes and 15,190 parity-check matrices, at four values of p.</p>
+  <div class="panel">
+    <ul class="tally"><li><b>26 of 28</b> sizes have a proved optimal code for independent noise</li><li><b>18 of 28</b> have one at every correlation</li><li><b>7 of 28</b> need a different best linear code at strong correlation; for 2 of them, (3,1) and (7,4), both sides are proved optimal over all codes</li></ul>
+    <p class="fine">These counts are the same at all four values of p that were computed.</p>
+    <div class="mapgrid">
+      <div>
+        <div class="map-noise"><label for="map-noise">Flip probability per qubit, p</label><select id="map-noise"><option value="1/100">1%</option><option value="1/20">5%</option><option value="1/10" selected>10%</option><option value="1/5">20%</option></select></div>
+        <p class="fine" id="matrix-help">Rows: physical qubits n. Columns: logical qubits k. Select a cell, or use the arrow keys.</p>
+        <div id="matrix" class="matrix" role="group" aria-label="Code sizes" aria-describedby="matrix-help"></div>
+        <ul class="legend maplegend"><li><i class="sq cert"><span class="dot full"></span></i>Limit reached at every λ</li><li><i class="sq partial"><span class="dot half"></span></i>Reached at λ = 0, not at every λ</li><li><i class="sq gap"><span class="dot"></span></i>Not reached at λ = 0</li><li><i class="sq plain">⇄</i>Best linear code changes with λ</li></ul>
+      </div>
+      <article class="detail" aria-live="polite">
+        <h3 id="map-pair"></h3><p id="map-badge" class="badge"></p>
+        <dl class="facts">
+          <div><dt id="map-break-label">Best code changes at λ</dt><dd id="map-break"></dd></div>
+          <div><dt>Gap to the limit at λ = 0</dt><dd id="map-gap"></dd></div>
+          <div><dt>Largest gap at any λ</dt><dd id="map-maxgap"></dd></div>
+          <div><dt>Matrices searched</dt><dd id="map-count"></dd></div>
+        </dl>
+        <ul class="legend"><li><i class="key k-h"></i>Best linear code</li><li><i class="key k-b"></i>Lowest possible (converse)</li></ul>
+        <div class="plot" id="mapplot-box"><svg id="mapplot" role="img" aria-labelledby="map-caption"></svg></div>
+        <p id="map-caption" class="fine"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="proof">
+  <h2>4. The argument, with equations</h2>
+  <div class="steps">
+    <article><h3>A limit for every code</h3>
+      <p>Write P(e) for the probability of phase-error pattern e, and f(e) for the fidelity a given protocol achieves when e occurs. If all 2<sup>n</sup> patterns were equally likely, the block would be completely dephased and no entanglement would survive. That forces the f(e) to add up to at most 2<sup>n−k</sup>. Since each f(e) is at most 1, the best use of this budget is on the most likely patterns:</p>
+      <p class="eq">F ≤ sum of the 2<sup>n−k</sup> largest P(e)</p>
+      <p>This holds for any quantum code and recovery without entanglement shared in advance, for any phase-flip distribution.</p></article>
+    <article><h3>What a linear phase code achieves</h3>
+      <p>Two different phase errors with the same syndrome differ by a logical operation, so the best decoder keeps the most likely error for each syndrome s:</p>
+      <p class="eq">F = Σ<sub>s</sub> max { P(e) : e has syndrome s }</p>
+      <p>The limit is reached exactly when these kept errors are 2<sup>n−k</sup> of the most likely patterns.</p></article>
+    <article><h3>The crossover</h3>
+      <p>For n = 2<sup>r</sup> − 1 with r ≥ 2 checks and 0 &lt; p &lt; 1/2, the contenders for the 2<sup>r</sup> labels are no error, the n single flips and the shared flip. That is one more than there are labels, so the least likely of them has to go. The shared flip and a single flip are equally likely at</p>
+      <p class="eq">λ* = D / (1 + D), &nbsp; D = (1−p)<sup>n−1</sup> − p<sup>n−1</sup></p>
+      <p>Below λ* the Hamming code reaches the limit; above it, the modified code does. No linear phase code is optimal on both sides.</p></article>
+  </div>
+  <p>The full argument is in the <a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/THEORY.md">mathematical note</a>. The crossover rule is proved for every r ≥ 2. The survey in section 3 is an exact computation for n ≤ 8 at four values of p, not a general theorem.</p>
+</section>
+
+<section class="wrap" id="limits">
+  <h2>5. Limits</h2>
+  <ul class="limits">
+    <li><b>Known theory.</b> The bound, the Hamming code and optimality certificates of this kind are all in earlier work, and closely related correlated-noise models have been published. No novelty is claimed.</li>
+    <li><b>Phase flips only.</b> The codes do not protect against bit flips, and encoding, checks and recovery are assumed perfect.</li>
+    <li><b>One noise model.</b> The formula for λ* needs p &lt; 1/2 and this exact mixture. Other weights move the crossover, and for Markov noise the rule fails.</li>
+    <li><b>Whole-block measure.</b> The modified code leaves one logical qubit with no protection. A worst-qubit measure could rank the codes differently.</li>
+    <li><b>Fixed message size.</b> When shared flips dominate, codes with more logical qubits or decoherence-free encodings may be the better choice.</li>
+    <li><b>Open cases.</b> Where the limit is not reached, the best possible code is unknown. It is also not settled whether one nonlinear encoder with two decoders could be optimal on both sides of λ*.</li>
+    <li><b>Reproduction, not a blind test.</b> The main values were known before the packaged run.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="reproduce">
+  <h2>6. Reproduce and read further</h2>
+  <div class="two">
+    <div>
+      <h3>Run it yourself</h3>
+      <pre tabindex="0"><code>git clone https://github.com/Gauravk2332/correlated-dephasing-code-bounds
+cd correlated-dephasing-code-bounds
+pip install -r requirements.txt
+python -m unittest -v test_study
+python study.py --run</code></pre>
+      <p>Results are stored as exact fractions. This page reads the same stored numbers and rounds them only for display.</p>
+      <ul><li><a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds">Code and raw results</a></li><li><a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/WALKTHROUGH.md">Walkthrough for newcomers</a></li><li><a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/blob/main/AUDIT.md">Audit record</a></li></ul>
+    </div>
+    <div>
+      <h3>Main sources</h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/1504.04617">Tomamichel, Berta and Renes, Quantum Coding with Finite Resources</a>: the finite-size bound, and phase codes from classical linear codes</li>
+        <li><a href="https://arxiv.org/abs/1805.10025">Vázquez-Vilar, Guillén i Fàbregas and Verdú</a>: generalised perfect codes reach the converse</li>
+        <li><a href="https://arxiv.org/abs/1006.2051">Cafaro and Mancini (concatenated codes)</a>: a nearly identical shared-flip noise model</li>
+        <li><a href="https://arxiv.org/abs/0906.3787">Cafaro and Mancini (repetition and noiseless codes)</a>: a correlation threshold at which the better of two codes changes, for Markov noise</li>
+        <li><a href="https://www.qubric.eu/vacancies.html">QuBriC DC1.2</a>: the doctoral project that motivated this exercise</li>
+      </ul>
+      <h3>Who did what</h3>
+      <p>Gaurav Kumar scoped the question. ChatGPT implemented the benchmark, the checks and the first version of this page. Claude reviewed the design, audited the package and revised this page. Gaurav's own derivation and verification are still pending. See the <a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds#contributions">contribution record</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Version 1.2, portfolio study</span><span>Static page, no tracking</span></div></footer>
+<noscript><p class="wrap">The interactive charts need JavaScript. The same results are in the <a href="https://github.com/Gauravk2332/correlated-dephasing-code-bounds/tree/main/results">results folder</a>.</p></noscript>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

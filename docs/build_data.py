@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT))
 import study as s
 def rows(name):
     with (ROOT/'results'/name).open(newline='',encoding='utf-8') as f:return list(csv.DictReader(f))
+def render(data):return 'window.ETH_DATA = '+json.dumps(data,separators=(',',':'))+';\n'
 def coeff(cols,r,p):
     n=len(cols);syn=s.syndromes(cols,r);w,den=s.numerator_distribution(n,p)
     largest=[0]*(1<<r)
@@ -34,9 +35,9 @@ def build():
         for k in ('n','k','matrices'):d[k]=int(d[k])
         for k in ('switch_encoder','certified_iid','certified_high','certified_all'):d[k]=d[k]=='True'
         maps.append(d)
-    return {'family':family,'map':maps,'summary':json.loads((ROOT/'results/summary.json').read_text()),'version':'1.1'}
+    return {'family':family,'map':maps,'summary':json.loads((ROOT/'results/summary.json').read_text()),'version':'1.2'}
 if __name__=='__main__':
     data=build()
     path=ROOT/'docs/data.js'
-    path.write_text('window.ETH_DATA = '+json.dumps(data,separators=(',',':'))+';\n',encoding='utf-8')
+    path.write_text(render(data),encoding='utf-8',newline='\n')  # same bytes on Windows
     print('Verified 96 audited exact rows and exported',len(data['family']),'family cases and',len(data['map']),'map rows.')

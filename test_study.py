@@ -1,4 +1,4 @@
-import contextlib, io, itertools, math, tempfile, unittest
+import contextlib, importlib.util, io, itertools, math, tempfile, unittest
 from pathlib import Path
 from fractions import Fraction as F
 import numpy as np
@@ -46,6 +46,23 @@ class Core(unittest.TestCase):
             for x in rows:
                 for lam in tuple(map(F,PROTOCOL['map']['lambda_check'])):
                     self.assertLessEqual(eval_envelope(x,lam),eval_envelope(x,lam,True))
+    def test_systematic_form_loses_no_code(self):
+        # Enumerate every r-dimensional row space of H by reduced row echelon form, with no column
+        # permutation or [I|A] assumption, and compare the best two lines with the systematic search.
+        spaces=0
+        for n in range(2,7):
+            for k in range(1,n):
+                r=n-k;seen=set()
+                for pivots in itertools.combinations(range(n),r):
+                    free=[(i,j) for i in range(r) for j in range(pivots[i]+1,n) if j not in pivots]
+                    for bits in itertools.product((0,1),repeat=len(free)):
+                        cols=[0]*n
+                        for i,j in enumerate(pivots):cols[j]=1<<i
+                        for (i,j),b in zip(free,bits):cols[j]|=b<<i
+                        d=direct_leaders(cols,r);shared=syndromes(cols,r)[-1]
+                        seen.add((counts(d,n),d[shared] if shared else None));spaces+=1
+                self.assertEqual(seen,{(h,w) for _,h,w in records(n,k)},(n,k))
+        self.assertEqual(spaces,3+14+65+372+2823)
     def test_breakpoint_against_direct_search(self):
         # Exhaustively recompute syndrome maxima for all systems and all six lambda values.
         for n in range(2,7):
@@ -181,6 +198,11 @@ class SavedResults(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):run(tmp)
             for name in names:
                 self.assertEqual((Path(tmp)/name).read_bytes(),(ROOT/'results'/name).read_bytes(),name)
+
+    def test_demo_data_matches_the_tables(self):
+        spec=importlib.util.spec_from_file_location('build_data',ROOT/'docs'/'build_data.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        self.assertEqual(module.render(module.build()).encode(),(ROOT/'docs'/'data.js').read_bytes())
 
 class QuantumCheck(unittest.TestCase):
     def test_bell_state(self):
