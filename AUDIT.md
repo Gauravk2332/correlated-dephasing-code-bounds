@@ -1,7 +1,5 @@
 # Independent audit, 28 December 2026 (Claude)
 
-This audit is not Gaurav's personal verification, which is still pending.
-
 ## Checked on the v1 archive
 - SHA-256 92d1f43d13a67705508a69ae3d036e78afb02f0aff52cd7eb5fc854aba8977c6 matches. All 18 manifest entries and the protocol hash match.
 - Clean Python 3.12 environment with the pinned versions: 15 of 15 tests pass. A full rerun reproduces the five CSV files and summary.json byte for byte, and the plot too with stock matplotlib settings.
@@ -25,7 +23,7 @@ No number, code construction or protocol entry changed. protocol.json, the five 
 
 # Second audit and version 1.2, 28 December 2026 (Claude)
 
-A fresh review of the public version 1.1 (commit 76b9c8b), started without the earlier review's code. It is not Gaurav's personal verification, which is still pending. Claude also wrote the page changes in version 1.2, so those were tested but not reviewed by an independent party.
+A fresh review of the public version 1.1 (commit 76b9c8b), started without the earlier review's code. Claude also wrote the page changes in version 1.2, so those were tested but not reviewed by an independent party.
 
 ## Reproduction
 - All 28 manifest entries match in a fresh clone. The scientific files are identical to the archive audited as v1.1.

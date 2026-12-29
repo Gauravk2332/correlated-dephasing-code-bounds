@@ -64,4 +64,4 @@ After an intended change, rebuild the manifest in a Git checkout with
 - Closely related noise models and code comparisons are already published; see the sources in [THEORY.md](THEORY.md).
 
 ## Contributions
-Gaurav Kumar scoped the application research question. ChatGPT implemented the benchmark, the computational checks and the first interactive page. Claude reviewed the design, audited the package, and in version 1.2 corrected and redesigned the page; details are in [AUDIT.md](AUDIT.md). Gaurav's personal derivation and verification remain pending.
+Gaurav Kumar scoped the application research question. ChatGPT implemented the benchmark, the computational checks and the first interactive page. Claude reviewed the design, audited the package, and in version 1.2 corrected and redesigned the page; details are in [AUDIT.md](AUDIT.md).
